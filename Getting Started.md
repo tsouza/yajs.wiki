@@ -1,4 +1,4 @@
-# Installation
+# Getting Started
 
 The `yajs` module can be used either as a command-line tool or as a standard js library.
 
