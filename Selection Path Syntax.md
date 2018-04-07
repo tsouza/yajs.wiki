@@ -2,21 +2,21 @@
 
 To give a general idea, `yajs` selection path is heavly inspired on [jsonpath](http://goessner.net/articles/JsonPath/) while being a subset of it (i.e. not everything is supported).
 
-* Every `yajs` path starts with the `$` root object reference, for instance:
+* **Root Object**: Every `yajs` path starts with the `$` root object reference, for instance:
 
 ```bash
 $ echo '{ "prop1": "value1" }' | yajs '$'
 {"prop1":"value1"}
 ```
 
-* Property path selections are separated by a `.`:
+* **Path Separator**: Property path selections are separated by a `.`:
 
 ```bash
 $ echo '{ "prop1": { "prop2": "nested" } }' | yajs '$.prop1.prop2'
 "nested"
 ```
 
-* The syntax does not changes for an array value so a `.` should be used to address the properties of the object values (in contrast with `jsonpath` syntax):
+* **Array Values**: The syntax does not changes for an array value so a `.` should be used to address the properties of the object values (in contrast with `jsonpath` syntax):
 
 ```bash
 $ echo '{ "prop1": [ { "prop2": "nested1" }, { "prop2": "nested2" } ] }' | yajs '$.prop1.prop2'
