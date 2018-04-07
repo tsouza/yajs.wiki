@@ -51,3 +51,17 @@ Let's take this project's [package.json](https://github.com/tsouza/yajs/blob/mas
 $ curl -s https://raw.githubusercontent.com/tsouza/yajs/master/package.json | yajs '$.dependencies'
 {"@types/jsonpath":"^0.2.0","@types/lodash":"^4.14.92","@types/node":"^9.3.0","@types/through":"0.0.29","antlr4":"^4.7.1","antlr4ts":"^0.4.1-alpha.0","lodash":"^4.17.4","through":"^2.3.8"}
 ```
+
+* `$.dependencies.*` - Get all dependencies versions
+
+```bash
+$ curl -s https://raw.githubusercontent.com/tsouza/yajs/master/package.json | yajs '$.dependencies.*'
+"^0.2.0"
+"^4.14.92"
+"^9.3.0"
+"0.0.29"
+"^4.7.1"
+"^0.4.1-alpha.0"
+"^4.17.4"
+"^2.3.8"
+```
