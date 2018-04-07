@@ -27,3 +27,13 @@ It can also process a stream of newlime delimited JSON objects:
 [ { "first": "object" }, { "second": "object" } ]
 { "another": "object" }
 ```
+
+## Triple Double-Quotes Syntax (experimental)
+
+It also has (experimental) support for JSON objects with triple double-quotes such as:
+
+```json
+{ "string": """
+  Some string with "quoted" stuff
+"""}
+```
