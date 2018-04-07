@@ -45,9 +45,9 @@ createReadStream('./package.json').
 
 Let's take this project's [package.json](https://github.com/tsouza/yajs/blob/master/package.json) as an example. Here are a few basic selections that exemplifies what can be done:
 
-* Get `dependencies` object
-  * `$.dependencies`
-  * ```bash
-    $ curl -s https://raw.githubusercontent.com/tsouza/yajs/master/package.json | yajs '$.dependencies'
-    {"@types/jsonpath":"^0.2.0","@types/lodash":"^4.14.92","@types/node":"^9.3.0","@types/through":"0.0.29","antlr4":"^4.7.1","antlr4ts":"^0.4.1-alpha.0","lodash":"^4.17.4","through":"^2.3.8"}
-    ```
+* `$.dependencies` - Get `dependencies` object
+
+```bash
+$ curl -s https://raw.githubusercontent.com/tsouza/yajs/master/package.json | yajs '$.dependencies'
+{"@types/jsonpath":"^0.2.0","@types/lodash":"^4.14.92","@types/node":"^9.3.0","@types/through":"0.0.29","antlr4":"^4.7.1","antlr4ts":"^0.4.1-alpha.0","lodash":"^4.17.4","through":"^2.3.8"}
+```
