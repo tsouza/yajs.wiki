@@ -41,6 +41,29 @@ $ echo '{ "prop1": { "prop2": { "prop3": "nested" } } }' | yajs '$..prop3'
 "nested"
 ```
 
+* **Path Filter Expression**: A boolean expression can be combined with deep nested syntax so values will be selected only if it is addressed by a set o parent property keys that satisfies the boolean expression:
+
+Example: `yajs '$..[prop1 || prop2]prop3'`
+
+```bash
+$ echo '[ { "prop1": { "prop3": "nested1" } }, { "prop2": { "prop3": "nested2" } }, { "skipped": { "prop3": "nested1" } } ]' | yajs '$..[prop1 || prop2]prop3'
+"nested1"
+"nested2"
+```
+
+* **Property Filter Expression**: A boolean expression can be combined with deep nested syntax so values will be selected only if the value is an object that contains a set of property keys that satisfies the boolean expression:
+
+Example: `yajs '$..prop1{nested1 || nested2}'`
+
+```bash
+$ echo '[ { "prop1": { "nested1": "value1" } }, { "prop1": { "nested2": "value2" } }, { "skipped": { "nested3": "value3" } } ]' | yajs '$..prop1{nested1 || nested2}'
+{"nested1":"value1"}
+{"nested2":"value2"}
+```
+
+Note: this is only currently supported as being the last component of the `yajs` path.
+
+
 * **Wildcard**: A wildcard `*` can be used to address values in which the property is unknown:
 
 Example `yajs '$.prop1.*'`
