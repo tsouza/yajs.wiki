@@ -63,7 +63,6 @@ $ echo '[ { "prop1": { "nested1": "value1" } }, { "prop1": { "nested2": "value2"
 
 Note: this is only currently supported as being the last component of the `yajs` path.
 
-
 * **Wildcard**: A wildcard `*` can be used to address values in which the property is unknown:
 
 Example `yajs '$.prop1.*'`
